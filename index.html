@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a2c"><meta name="description" content="Pusat pemeriksaan keamanan akun dan perangkat.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png">
+<title>Benteng Guard</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f33;--panel2:#1a2941;--line:#293a56;--txt:#edf4ff;--muted:#9eb0ca;--blue:#58a6ff;--green:#36d399;--yellow:#f6c85f;--red:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d32,#080e19 65%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:24px 18px 18px;background:#101a2c;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(145deg,#2e8bff,#1746a2);display:grid;place-items:center;font-size:25px;box-shadow:0 7px 22px #1260b855}
+h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:12px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.hero{background:linear-gradient(120deg,#18365a,#17253c);border:1px solid #31527b;border-radius:20px;padding:19px;margin-bottom:16px}
+.hero h2{margin:0 0 7px;font-size:20px}.hero p{color:#c3d4ea;margin:0;line-height:1.5}.status{display:flex;align-items:center;gap:8px;margin-top:14px;color:#b8f5dd;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}
+.tile{min-height:116px;text-align:left;color:var(--txt);cursor:pointer}.tile:active,button:active{transform:scale(.985)}.tile .ico{font-size:24px}.tile b{display:block;margin:8px 0 3px}.tile small{color:var(--muted);line-height:1.4}
+section{margin-top:19px}.section-title{font-size:17px;margin:0 0 10px}.panel{margin-bottom:11px}.panel h3{font-size:16px;margin:0 0 8px}.panel p,.panel li{color:#c0cde0;line-height:1.55}.panel p{margin:6px 0}.panel ul{padding-left:20px;margin:8px 0}
+button,.btn{border:0;border-radius:11px;padding:11px 14px;background:#2467c7;color:white;font-weight:650;font-size:14px;cursor:pointer}.secondary{background:#263750;color:#dceaff}.danger{background:#8c303d}.full{width:100%;margin-top:10px}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:#0b1526;color:white;font-size:15px;margin:8px 0}
+.result{padding:12px;border-radius:12px;background:#0b1728;border:1px solid var(--line);margin-top:10px;line-height:1.5}
+.muted{color:var(--muted);font-size:12px}.tag{display:inline-block;border-radius:99px;padding:4px 9px;background:#203c5e;color:#b9d9ff;font-size:11px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #26364d}.check:last-child{border:0}.check input{width:18px;margin:2px 0;accent-color:#36d399}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101a2cf2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));z-index:4}
+nav button{flex:1;max-width:180px;background:transparent;color:#aebed4;padding:9px 5px;font-size:12px}nav button.active{background:#1e3555;color:#fff}
+.view{display:none}.view.active{display:block}.score{font-size:34px;font-weight:800;color:var(--green)}
+a{color:#83bcff}footer{text-align:center;color:#71839e;font-size:11px;padding:18px}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">🛡️</div><div><h1>Benteng Guard</h1><p>Pusat keamanan akun & perangkat</p></div></div></header>
+<main>
+<div id="home" class="view active">
+<div class="hero"><h2>Lindungi akunmu mulai sekarang</h2><p>Periksa kebiasaan keamanan, kenali tautan berisiko, dan ikuti langkah perlindungan perangkat.</p><div class="status">● Pemeriksaan berjalan di perangkat ini</div></div>
+<div class="grid">
+<button class="tile" onclick="show('account')"><span class="ico">🔐</span><b>Keamanan Akun</b><small>Kata sandi, 2FA, dan sesi login</small></button>
+<button class="tile" onclick="show('link')"><span class="ico">🔎</span><b>Cek Tautan</b><small>Periksa tanda-tanda phishing</small></button>
+<button class="tile" onclick="show('device')"><span class="ico">📱</span><b>Keamanan Perangkat</b><small>Pemeriksaan dan panduan anti-virus</small></button>
+<button class="tile" onclick="show('emergency')"><span class="ico">🚨</span><b>Akun Bermasalah</b><small>Langkah pemulihan akun</small></button>
+</div>
+<section><h3 class="section-title">Pemeriksaan cepat</h3><div class="panel"><div class="score" id="score">0%</div><p id="scoretext">Selesaikan checklist keamanan untuk meningkatkan skor perlindunganmu.</p><button class="full" onclick="show('account')">Mulai pemeriksaan</button></div></section>
+</div>
+<div id="account" class="view">
+<h2>🔐 Keamanan Akun</h2><p class="muted">Checklist ini disimpan hanya di browser perangkatmu.</p>
+<div class="panel"><h3>Checklist perlindungan</h3><div id="checks">
+<label class="check"><input type="checkbox" data-check> Gunakan kata sandi unik untuk setiap akun</label>
+<label class="check"><input type="checkbox" data-check> Aktifkan verifikasi dua langkah (2FA)</label>
+<label class="check"><input type="checkbox" data-check> Gunakan passkey jika tersedia</label>
+<label class="check"><input type="checkbox" data-check> Periksa perangkat dan sesi login</label>
+<label class="check"><input type="checkbox" data-check> Perbarui email dan nomor pemulihan</label>
+<label class="check"><input type="checkbox" data-check> Jangan bagikan kode OTP atau kode pemulihan</label>
+<label class="check"><input type="checkbox" data-check> Aktifkan pembaruan otomatis</label>
+</div><p class="muted" id="progress">0 dari 7 selesai</p></div>
+<div class="panel"><h3>Uji kekuatan kata sandi</h3><p>Masukkan contoh kata sandi, bukan kata sandi akun aslimu. Pemeriksaan dilakukan lokal dan tidak dikirim ke server.</p><input id="pw" type="password" autocomplete="off" placeholder="Ketik contoh kata sandi"><button onclick="checkPassword()">Periksa kekuatan</button><div id="pwresult" class="result" aria-live="polite">Hasil pemeriksaan akan muncul di sini.</div></div>
+<div class="panel"><h3>Tips penting</h3><ul><li>Jangan gunakan nama, tanggal lahir, atau pola mudah ditebak.</li><li>Gunakan pengelola kata sandi tepercaya.</li><li>Jangan pernah memberikan OTP kepada siapa pun, termasuk orang yang mengaku petugas.</li></ul></div>
+</div>
+<div id="link" class="view">
+<h2>🔎 Pemeriksa Tautan</h2><div class="panel"><p>Tempel alamat situs untuk memeriksa tanda bahaya dasar. Ini bukan pemindai reputasi internet dan tidak menjamin situs aman.</p><input id="url" type="url" placeholder="https://contoh.com"><button onclick="checkLink()">Periksa tautan</button><div id="linkresult" class="result" aria-live="polite">Hasil pemeriksaan akan muncul di sini.</div></div>
+<div class="panel"><h3>Waspadai tanda berikut</h3><ul><li>Alamat situs salah eja atau meniru nama layanan terkenal.</li><li>Meminta kata sandi, PIN, atau OTP lewat pesan.</li><li>Menawarkan hadiah mendesak atau mengancam akun akan ditutup.</li><li>Meminta memasang file APK dari sumber tidak dikenal.</li></ul></div>
+</div>
+<div id="device" class="view">
+<h2>📱 Keamanan Perangkat</h2>
+<div class="panel"><h3>Pemeriksaan mandiri Android</h3><p>Aplikasi web ini tidak memiliki izin untuk memindai file, aplikasi terpasang, atau memori Android. Gunakan fitur keamanan bawaan berikut:</p><ul><li>Buka Google Play Store → foto profil → Play Protect → Pindai.</li><li>Perbarui Android melalui Setelan → Sistem → Pembaruan perangkat lunak.</li><li>Hapus aplikasi yang tidak dikenal melalui Setelan → Aplikasi.</li><li>Periksa izin kamera, mikrofon, lokasi, dan aksesibilitas aplikasi.</li><li>Aktifkan kunci layar dengan PIN yang tidak mudah ditebak.</li></ul></div>
+<div class="panel"><h3>Jika menemukan aplikasi mencurigakan</h3><ol><li>Jangan buka atau berikan izin tambahan.</li><li>Periksa nama pengembang dan sumber pemasangan.</li><li>Gunakan Play Protect untuk pemindaian.</li><li>Minta bantuan orang dewasa tepercaya atau teknisi resmi jika perangkat tetap bermasalah.</li></ol></div>
+</div>
+<div id="emergency" class="view">
+<h2>🚨 Pusat Pemulihan Akun</h2>
+<div class="panel"><h3>Jika akun diduga diretas</h3><ol><li>Gunakan perangkat tepercaya dan buka situs/aplikasi resmi layanan tersebut.</li><li>Ganti kata sandi dengan kata sandi baru yang unik.</li><li>Keluar dari perangkat atau sesi yang tidak dikenal.</li><li>Periksa email/nomor pemulihan dan aktifkan 2FA.</li><li>Hubungi dukungan resmi jika tidak bisa masuk.</li></ol></div>
+<div class="panel"><h3>Jangan lakukan ini</h3><ul><li>Jangan membagikan OTP, PIN, atau kode pemulihan.</li><li>Jangan membayar orang yang menjanjikan pemulihan akun secara instan.</li><li>Jangan memasang aplikasi “pembobol” atau file APK dari chat.</li></ul></div>
+<div class="panel"><h3>Halaman resmi</h3><p><a href="https://myaccount.google.com/security" target="_blank" rel="noopener">Keamanan Akun Google</a></p><p><a href="https://support.google.com/accounts/answer/6294825" target="_blank" rel="noopener">Pemulihan Akun Google</a></p><p><a href="https://www.facebook.com/hacked" target="_blank" rel="noopener">Pemulihan Facebook</a></p></div>
+</div>
+</main>
+<nav><button class="active" data-nav="home" onclick="show('home')">⌂<br>Beranda</button><button data-nav="account" onclick="show('account')">🔐<br>Akun</button><button data-nav="link" onclick="show('link')">🔎<br>Tautan</button><button data-nav="device" onclick="show('device')">📱<br>Perangkat</button></nav>
+<footer>Benteng Guard • Alat bantu edukasi keamanan, bukan antivirus sistem.</footer>
+<script>
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.nav===id));window.scrollTo(0,0)}
+const boxes=[...document.querySelectorAll('[data-check]')];
+function update(){let n=boxes.filter(x=>x.checked).length,p=Math.round(n/boxes.length*100);document.getElementById('progress').textContent=n+' dari '+boxes.length+' selesai';document.getElementById('score').textContent=p+'%';document.getElementById('scoretext').textContent=p===100?'Mantap! Semua langkah checklist sudah ditandai.':'Selesaikan checklist keamanan untuk meningkatkan skor perlindunganmu.';localStorage.setItem('bg_checks',JSON.stringify(boxes.map(x=>x.checked)))}
+try{let saved=JSON.parse(localStorage.getItem('bg_checks')||'[]');boxes.forEach((x,i)=>x.checked=!!saved[i])}catch(e){}boxes.forEach(x=>x.addEventListener('change',update));update();
+function checkPassword(){let s=document.getElementById('pw').value,score=0,notes=[];if(s.length>=12)score++;else notes.push('Gunakan minimal 12 karakter.');if(/[a-z]/.test(s)&&/[A-Z]/.test(s))score++;else notes.push('Campurkan huruf besar dan kecil.');if(/[0-9]/.test(s))score++;else notes.push('Tambahkan angka.');if(/[^A-Za-z0-9]/.test(s))score++;else notes.push('Tambahkan simbol.');if(/(.)\1{2,}|1234|abcd|qwerty/i.test(s)){score=Math.max(0,score-2);notes.push('Hindari pola berulang atau mudah ditebak.')}let labels=['Perlu diperkuat','Cukup, masih bisa ditingkatkan','Baik','Kuat'];document.getElementById('pwresult').textContent=s.length?labels[Math.min(3,score)]+'. '+(notes.join(' ')||'Tetap gunakan kata sandi unik dan jangan membagikannya.'):'Masukkan contoh kata sandi terlebih dahulu.'}
+function checkLink(){let raw=document.getElementById('url').value.trim(),out=document.getElementById('linkresult');try{let u=new URL(raw);let flags=[];if(u.protocol!=='https:')flags.push('Tidak menggunakan HTTPS.');if(u.username||u.password)flags.push('Alamat mengandung informasi login.');if(u.hostname.startsWith('xn--'))flags.push('Nama domain memakai format Punycode.');if(/\\d{5,}/.test(u.hostname))flags.push('Domain berisi deretan angka.');if(u.hostname.split('.').length>4)flags.push('Subdomain sangat panjang.');if(!flags.length)out.textContent='Tidak ditemukan tanda bahaya dasar dari pemeriksaan lokal. Ini TIDAK berarti situs pasti aman. Pastikan domain benar dan jangan masukkan OTP atau kata sandi dari tautan pesan.';else out.textContent='Perlu diwaspadai: '+flags.join(' ')+' Jangan masukkan data pribadi sebelum memverifikasi situs melalui aplikasi atau alamat resmi.'}catch(e){out.textContent='Format alamat tidak valid. Masukkan alamat lengkap, misalnya https://contoh.com.'}}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script></body></html>

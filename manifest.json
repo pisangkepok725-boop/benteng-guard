@@ -1,0 +1,10 @@
+{
+  "name": "Benteng Guard",
+  "short_name": "Benteng Guard",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101a2c",
+  "description": "Pusat keamanan akun dan perangkat"
+}
